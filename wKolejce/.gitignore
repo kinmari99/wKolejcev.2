@@ -1,0 +1,34 @@
+.venv/
+venv/
+.env
+__pycache__/
+*.__pycache__
+.DS_Store
+Thumbs.db
+.vscode/
+.log
+./.vscode/settings.json
+
+# Środowisko Python
+.venv/
+__pycache__/
+*.pyc
+
+# Konfiguracja i dane dostępowe
+.env
+.env.*
+
+# Backend
+backend/
+
+# Lokalne dane
+dane/
+data/
+Lokalne dane raportowe/
+
+# Logi
+*.log
+
+# Pliki systemowe
+.DS_Store
+Thumbs.db

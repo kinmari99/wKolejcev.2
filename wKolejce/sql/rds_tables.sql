@@ -1,9 +1,9 @@
 CREATE TABLE rds.load_batch( --rejestr każdego uruchomienia joba
 load_batch_id int identity(1,1) not null,
 load_start_dt datetime2 not null default sysutcdatetime(),
-load_end_dt datetime2 not null,
+load_end_dt datetime2 null,
 source_system nvarchar(50) default('NFZ_TERMINY_LECZENIA'),
-file_name nvarchar(30) not null,
+file_name nvarchar(255) not null,
 file_url nvarchar(500) not null,
 file_hash nvarchar(20) not null,
 file_date datetime2 not null,
@@ -51,13 +51,13 @@ internal_provider_name nvarchar(400) not null,
 city nvarchar(50) not null,
 district nvarchar(75),
 street nvarchar(100),
-houseno int,
-flatno int,
+houseno nvarchar(100),
+flatno nvarchar(100),
 tel_number nvarchar(30) not null,
 no_of_ppl_waiting int not null,
 no_of_ppl_checked int,
 avg_waiting_time int not null,
-info_date datetime2 not null
+info_date datetime2  null
 constraint fk_rds_nfz_raw_wait_times_load_batch
     foreign key (load_batch_id)
     references rds.load_batch(load_batch_id),
